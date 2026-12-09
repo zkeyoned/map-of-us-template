@@ -2,21 +2,34 @@
   <img src="marketing/ads/poster-hero.png" alt="Map of Us 海报" width="420" />
 </p>
 
-# Map of Us
+<h1 align="center">Map of Us</h1>
 
-Map of Us 是一个本地优先的个人情侣记忆地图应用。它使用 Next.js 16 App Router、React 19、Tailwind 4 和 Electron，可以在浏览器里开发，也可以打包成桌面应用。
+<p align="center">
+  把两个人去过的地方、拍过的照片，一座城一座城点亮在地图上。<br>
+  数据只存在你自己的电脑里，不联网、不注册。
+</p>
 
-当前版本的目标是：数据全部保存在用户自己的电脑上，不依赖 Supabase，不需要联网认证。
+<p align="center">
+  <a href="https://github.com/zkeyoned/map-of-us-template/releases/latest"><b>下载桌面版</b></a>
+  &nbsp;·&nbsp; <a href="#功能">功能</a>
+  &nbsp;·&nbsp; <a href="#安装与首次打开给使用者">第一次打开</a>
+  &nbsp;·&nbsp; <a href="#桌面打包">自己改、自己打包</a>
+</p>
 
-## iOS 原生原型
+Map of Us 是一个本地优先的情侣记忆地图。用 Next.js 16 App Router、React 19、Tailwind 4 和 Electron 写成，可以在浏览器里开发，也可以打包成桌面应用。数据全部保存在用户自己的电脑上，不依赖 Supabase，不需要联网认证。
 
-仓库里已经新增一个 SwiftUI iOS 原型工程：
+## 下载
 
-```text
-ios/MapOfUs/MapOfUs.xcodeproj
-```
+最新版在 [Releases](https://github.com/zkeyoned/map-of-us-template/releases/latest)，当前是 v0.1.4：
 
-这个原型不是 WebView 包壳，入口就是“地图记录”：打开后直接进入可拖拽、可缩放的足迹地图，点城市后用底部 sheet 添加回忆，保存后城市被点亮并更新进度。iOS 城市目录由现有 Web 数据生成，目前包含 391 个城市节点。更多说明见 `ios/MapOfUs/README.md`。
+| 系统 | 文件 |
+|---|---|
+| macOS（Apple 芯片） | `Map.of.Us-0.1.4-arm64.dmg` |
+| Windows x64 | `Map.of.Us-0.1.4-x64-Setup.exe` |
+| Windows ARM | `Map.of.Us-0.1.4-arm64-Setup.exe` |
+
+没有做苹果签名，第一次打开要放行一次，步骤见[下面](#安装与首次打开给使用者)。
+
 
 ## 功能
 
@@ -60,7 +73,7 @@ Windows: %APPDATA%\Map of Us\auth.local.json
 
 ### macOS
 
-1. 双击 `Map of Us-0.1.3-arm64.dmg`，把里面的 **Map of Us** 拖进「应用程序」。
+1. 双击下载的 `Map.of.Us-0.1.4-arm64.dmg`，把里面的 **Map of Us** 拖进「应用程序」。
 2. 在「应用程序」里 **右键点 Map of Us → 打开**，弹窗里再点一次 **打开**。
 3. 若新版 macOS 没有「打开」选项：打开 **系统设置 → 隐私与安全性**，往下找到关于 Map of Us 的提示，点 **仍要打开**。
 4. 若提示 **「已损坏，应移到废纸篓」**：打开「终端」运行下面这句去掉隔离标记，然后再打开：
@@ -71,7 +84,7 @@ Windows: %APPDATA%\Map of Us\auth.local.json
 
 ### Windows
 
-1. 运行 `Map of Us-0.1.3-x64-Setup.exe` 安装。
+1. 运行下载的 `Map.of.Us-0.1.4-x64-Setup.exe` 安装。
 2. 若出现蓝色 **SmartScreen** 提示：点 **更多信息 → 仍要运行**。
 
 
@@ -102,7 +115,7 @@ npm run dist:mac
 
 ```text
 dist/mac-arm64/Map of Us.app
-dist/Map of Us-0.1.3-arm64.dmg
+dist/Map of Us-0.1.4-arm64.dmg
 ```
 
 生成 Windows x64 安装包：
@@ -115,7 +128,7 @@ npm run dist:win
 
 ```text
 dist/win-unpacked/Map of Us.exe
-dist/Map of Us-0.1.3-x64-Setup.exe
+dist/Map of Us-0.1.4-x64-Setup.exe
 ```
 
 在 macOS 上可以生成 Windows 安装包，但不能完整验证 Windows 运行效果；最终发布前建议在 Windows 真机或 CI 上再安装运行一次。
@@ -184,6 +197,16 @@ MAP_OF_US_DESKTOP=1
 ## 检查更新
 
 桌面版每次打开会自动向 GitHub Releases 查询是否有新版本。发现新版时会弹出提示，点「去下载」即打开最新 release 页面手动下载安装。因为应用未做 Apple 付费签名，macOS 上无法静默自动安装更新，所以采用「检测并提示下载」的方式，Windows 和 macOS 表现一致。检查逻辑在 `electron/update-checker.js`，仓库地址写死在文件顶部，fork 后请自行修改 `repoOwner` / `repoName`。
+
+## iOS 原生原型
+
+仓库里已经新增一个 SwiftUI iOS 原型工程：
+
+```text
+ios/MapOfUs/MapOfUs.xcodeproj
+```
+
+这个原型不是 WebView 包壳，入口就是“地图记录”：打开后直接进入可拖拽、可缩放的足迹地图，点城市后用底部 sheet 添加回忆，保存后城市被点亮并更新进度。iOS 城市目录由现有 Web 数据生成，目前包含 391 个城市节点。更多说明见 `ios/MapOfUs/README.md`。
 
 ## 目录速览
 
